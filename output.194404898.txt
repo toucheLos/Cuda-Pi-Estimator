@@ -1,0 +1,60 @@
+Sender: LSF System <lsfadmin@lg02e09>
+Subject: Job 194404898: <pi> in cluster <chimera> Exited
+
+Job <pi> was submitted from host <li04e02> by user <eckerc01> in cluster <chimera> at Fri Jul 11 17:09:03 2025
+Job was executed on host(s) <lg02e09>, in queue <gpu>, as user <eckerc01> in cluster <chimera> at Fri Jul 11 17:09:04 2025
+</hpc/users/eckerc01> was used as the home directory.
+</hpc/users/eckerc01/test> was used as the working directory.
+Started at Fri Jul 11 17:09:04 2025
+Terminated at Fri Jul 11 17:09:15 2025
+Results reported at Fri Jul 11 17:09:15 2025
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#BSUB -J pi            # job name
+#BSUB -P acc_hpcstaff
+#BSUB -o output.%J.txt                  # output file\#
+#BSUB -e error.%J.txt                   # error file
+#BSUB -q gpu                           # queue
+#BSUB -n 1                             # number of tasks
+#BSUB -R "rusage[mem=4096]"            # memory requirement
+
+#BSUB -R "span[hosts=1]"
+#BSUB -gpu "num=1:mode=exclusive_process"
+
+module load cuda/11.7
+module avail cudnn
+module avail python
+
+# Preprocess PGN via CUDA binary
+nvcc pi.cu -lcurand -o cuda_pi
+
+# Run Python training
+./cuda_pi
+------------------------------------------------------------
+
+Exited with exit code 3.
+
+Resource usage summary:
+
+    CPU time :                                   6.52 sec.
+    Max Memory :                                 140 MB
+    Average Memory :                             32.43 MB
+    Total Requested Memory :                     4096.00 MB
+    Delta Memory :                               3956.00 MB
+    Max Swap :                                   -
+    Max Processes :                              5
+    Max Threads :                                9
+    Run time :                                   11 sec.
+    Turnaround time :                            12 sec.
+
+The output (if any) follows:
+
+pi = 3.141593
+
+PS:
+
+Read file <error.194404898.txt> for stderr output of this job.
+

@@ -1,0 +1,59 @@
+
+----------------- /opt/hpc/packages/minerva-rocky9/modulefiles -----------------
+   cudnn/9.4.0
+
+---------------- /opt/hpc/packages/minerva-centos7/modulefiles -----------------
+   cudnn/7.6.5        cudnn/8.2.0       cudnn/8.9.5-12
+   cudnn/8.0.5 (D)    cudnn/8.9.5-11
+
+----------------- /opt/hpc/packages/minerva-common/modulefiles -----------------
+   cudnn/2-rc2    cudnn/4          cudnn/6.0
+   cudnn/2-rc3    cudnn/5.1-7.5    cudnn/7.1.1
+
+  Where:
+   D:  Default Module
+
+If the avail list is too long consider trying:
+
+"module --default avail" or "ml -d av" to just list the default modules.
+"module overview" or "ml ov" to display the number of modules for each name.
+
+Use "module spider" to find all possible modules and extensions.
+Use "module keyword key1 key2 ..." to search for all possible modules matching
+any of the "keys".
+
+
+
+----------------- /opt/hpc/packages/minerva-rocky9/modulefiles -----------------
+   python/3.10.17    python/3.12.5 (D)
+
+---------------- /opt/hpc/packages/minerva-centos7/modulefiles -----------------
+   bx_python/0.7.3       python/2.7.17    python/3.10.4
+   python/2.7.16         python/3.7.3     python/3.10.14-GCC-4.8.5
+   python/2.7.17-UCS4    python/3.8.2
+
+----------------- /opt/hpc/packages/minerva-common/modulefiles -----------------
+   lsf_python_api/1.06                 python/3.4.0    wxPython/3.0.2.0
+   openeye/oetk-python3.5_2016.10.1    python/3.5.0
+   python/2.7.9-UCS4                   python/3.6.2
+
+  Where:
+   D:  Default Module
+
+If the avail list is too long consider trying:
+
+"module --default avail" or "ml -d av" to just list the default modules.
+"module overview" or "ml ov" to display the number of modules for each name.
+
+Use "module spider" to find all possible modules and extensions.
+Use "module keyword key1 key2 ..." to search for all possible modules matching
+any of the "keys".
+
+
+pi.cu(8): warning #69-D: integer conversion resulted in truncation
+
+pi.cu(8): warning #69-D: integer conversion resulted in truncation
+
+pi.cu:8:34: warning: overflow in conversion from ‘long int’ to ‘int’ changes value from ‘100000000000’ to ‘1215752192’ [-Woverflow]
+    8 | static const int GLOBAL_COUNT = 100000000000;
+      |                                 ~^~~~~~~~~~~~  

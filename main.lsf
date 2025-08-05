@@ -1,0 +1,20 @@
+#BSUB -J pi            # job name
+#BSUB -P acc_hpcstaff
+#BSUB -o output.%J.txt                  # output file\#
+#BSUB -e error.%J.txt                   # error file
+#BSUB -q premium                           # queue
+#BSUB -n 1                             # number of tasks
+#BSUB -R "rusage[mem=4096]"            # memory requirement
+
+#BSUB -R "span[hosts=1]"
+#BSUB -gpu "num=1:mode=exclusive_process"
+
+module load cuda/11.7
+module avail cudnn
+module avail python
+
+# Preprocess PGN via CUDA binary
+nvcc pi.cu -lcurand -o cuda_pi
+
+# Run Python training
+./cuda_pi
